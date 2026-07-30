@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<!-- saved from url=(0232)file:///Users/mmarrer/Library/Application%20Support/Claude/local-agent-mode-sessions/00cb4a3f-d42b-4ec2-9033-656755d5769d/d4533622-54b7-4ca1-a28d-7c4c1d61bc38/local_43034d29-a918-45b0-8b1c-26e2f2029a4f/outputs/index-autocollect.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feedback Giver's Desk — Newark Leadership Team</title>
+<style>
+  :root {
+    --bone:#F4F6F9; --ink:#1C2530; --navy:#1F3864; --blue:#4A90C2;
+    --blue-soft:#D6E7F3; --line:#CBD6E2; --adv:#2E6B4F; --prof:#4A90C2;
+    --wt:#9B4A34; --muted:#5E6A76; --save:#3E7C4F; --save-soft:#DBEDDF; --warn:#B5642A;
+  }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; background:var(--bone); color:var(--ink);
+    font-family:'Segoe UI', Calibri, system-ui, -apple-system, sans-serif; }
+  .wrap { max-width:960px; margin:0 auto; padding:28px 18px 72px; }
+  .eyebrow { font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--blue); }
+  h1 { margin:4px 0 0; font-size:30px; font-weight:800; letter-spacing:-.01em; color:var(--navy); line-height:1.05; }
+  .head-row { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:6px; }
+  .head-note { font-size:12px; color:var(--muted); text-align:right; line-height:1.5; }
+  .accent { height:3px; border-radius:3px; margin:14px 0 22px;
+    background:linear-gradient(90deg,var(--navy),var(--blue) 60%,transparent); }
+
+  /* Welcome */
+  .welcome { background:#fff; border:1px solid var(--line); border-radius:16px; padding:30px; max-width:560px; margin:6px auto 0; }
+  .welcome h2 { margin:0 0 6px; font-size:22px; color:var(--navy); font-weight:800; }
+  .welcome p { margin:0 0 18px; font-size:14px; color:var(--muted); line-height:1.55; }
+  .welcome label { display:block; font-size:11px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--blue); margin-bottom:6px; }
+  .welcome input { font-size:16px; padding:11px 13px; margin-bottom:6px; }
+  .welcome select { width:100%; font-size:16px; padding:11px 13px; border:1px solid var(--line);
+    background:#fff; border-radius:8px; color:var(--ink); font-family:inherit; outline:none; cursor:pointer; }
+  .welcome select:focus { border-color:var(--blue); }
+  .welcome .err { color:var(--warn); font-size:13px; font-weight:600; min-height:18px; margin-bottom:10px; }
+
+  .roster-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+  .roster-title { font-size:13px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--navy); }
+  .who-chip { font-size:13px; color:var(--muted); }
+  .who-chip b { color:var(--navy); }
+  .progress { font-size:13px; color:var(--muted); }
+  .progress b { color:var(--navy); }
+  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  @media (max-width:640px){ .grid { grid-template-columns:1fr; } }
+  .person { display:flex; align-items:center; gap:14px; width:100%; text-align:left;
+    background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px;
+    cursor:pointer; font-family:inherit; transition:border-color .15s ease, box-shadow .15s ease; }
+  .person:hover { border-color:var(--blue); box-shadow:0 2px 10px rgba(31,56,100,.06); }
+  .person.done { border-color:var(--save); }
+  .person.skip { opacity:.55; }
+  .person.isyou { border-color:var(--blue); background:#FBFDFF; }
+  .avatar { width:46px; height:46px; border-radius:50%; flex-shrink:0; border:2px solid var(--blue);
+    background:var(--blue-soft); color:var(--navy); font-weight:700; font-size:16px;
+    display:flex; align-items:center; justify-content:center; }
+  .person.done .avatar { border-color:var(--save); }
+  .p-body { flex:1; min-width:0; }
+  .p-name { font-size:16px; font-weight:800; color:var(--navy); line-height:1.15; }
+  .badge { display:inline-block; margin-top:6px; font-size:11px; font-weight:700; padding:2px 9px; border-radius:999px; }
+  .badge.saved { background:var(--save-soft); color:var(--save); }
+  .badge.skipped { background:#ECEEF1; color:var(--muted); }
+  .badge.you { background:var(--blue-soft); color:var(--navy); }
+  .p-caret { color:var(--line); font-size:20px; flex-shrink:0; }
+  .roster-actions { margin-top:20px; display:flex; gap:10px; flex-wrap:wrap; }
+
+  .btn { border:none; border-radius:8px; padding:10px 18px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .btn-primary { background:var(--navy); color:#fff; }
+  .btn-ghost { background:transparent; color:var(--blue); border:1px solid var(--blue); font-weight:600; }
+  .btn-soft { background:#fff; color:var(--muted); border:1px solid var(--line); font-weight:600; }
+  .btn-danger { background:#fff; color:var(--warn); border:1px solid var(--warn); font-weight:600; }
+  .btn[disabled] { opacity:.6; cursor:default; }
+
+  .back { background:none; border:none; color:var(--blue); font-size:14px; font-weight:600;
+    cursor:pointer; font-family:inherit; padding:0; margin-bottom:14px; display:inline-flex; align-items:center; gap:6px; }
+  .editor-head { display:flex; align-items:center; gap:14px; margin-bottom:6px; }
+  .editor-head .avatar { width:52px; height:52px; font-size:18px; }
+  .editor-head .en { font-size:22px; font-weight:800; color:var(--navy); line-height:1.1; }
+  .skip-row { margin:10px 0 18px; }
+  .skip-toggle { font-size:13px; color:var(--muted); cursor:pointer; display:inline-flex; align-items:center; gap:7px; user-select:none; }
+  .skip-toggle input { width:16px; height:16px; accent-color:var(--muted); }
+
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 16px 12px; margin-bottom:14px; }
+  .comp-head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:4px; }
+  .comp-name { font-size:16px; font-weight:800; color:var(--navy); }
+  .comp-tag { font-size:12px; font-style:italic; color:var(--blue); margin-top:1px; }
+  .ratings { display:flex; gap:6px; flex-shrink:0; flex-wrap:wrap; }
+  .rating-need { font-size:11px; font-weight:700; color:var(--warn); margin:0 0 10px; min-height:14px; }
+  .rating-need.met { color:var(--save); }
+  .pill { border:1.5px solid var(--line); background:transparent; color:var(--muted);
+    border-radius:999px; padding:4px 12px; font-size:12px; font-weight:600; cursor:pointer;
+    transition:all .15s ease; font-family:inherit; white-space:nowrap; }
+  .pill.on-adv { border-color:var(--adv); background:var(--adv); color:#fff; }
+  .pill.on-prof{ border-color:var(--prof);background:var(--prof);color:#fff; }
+  .pill.on-wt  { border-color:var(--wt);  background:var(--wt);  color:#fff; }
+  .card.needs { border-color:var(--warn); }
+  .lf { display:flex; align-items:flex-start; gap:10px; width:100%; text-align:left; background:transparent;
+    border:none; border-radius:8px; padding:8px 9px; cursor:pointer; font-family:inherit;
+    transition:background .12s ease; margin-bottom:2px; }
+  .lf.on { background:var(--blue-soft); }
+  .box { margin-top:1px; width:18px; height:18px; flex-shrink:0; border-radius:5px; border:1.5px solid var(--line);
+    background:#fff; color:#fff; font-size:13px; font-weight:700; line-height:15px; text-align:center; }
+  .lf.on .box { border-color:var(--blue); background:var(--blue); }
+  .lf-text { font-size:14px; line-height:1.4; color:#4A4247; }
+  .lf.on .lf-text { color:var(--ink); }
+
+  .builder-head { margin:24px 0 10px; display:flex; align-items:center; gap:10px; }
+  .builder-head .t { font-size:13px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--navy); }
+  .builder-head .rule { flex:1; height:1px; background:var(--line); }
+  .frame { border-left:4px solid var(--line); }
+  .frame.glow { border-left-color:var(--adv); }
+  .frame.grow { border-left-color:var(--wt); }
+  .frame-label { font-size:11px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; }
+  .frame.glow .frame-label { color:var(--adv); }
+  .frame.grow .frame-label { color:var(--wt); }
+  .subs { display:flex; gap:10px; margin-top:10px; flex-wrap:wrap; }
+  .sub { flex:1 1 200px; }
+  .sub .hint { font-size:11px; color:var(--muted); margin-bottom:4px; }
+  input, textarea { width:100%; border:1px solid var(--line); background:#fff; border-radius:8px;
+    padding:8px 10px; font-size:14px; color:var(--ink); font-family:inherit; outline:none; }
+  textarea { resize:vertical; min-height:80px; line-height:1.5; }
+  input:focus, textarea:focus { border-color:var(--blue); }
+  .preview { margin-top:12px; padding:10px 12px; border-radius:8px; font-size:14px; line-height:1.5; }
+  .preview.glow { background:#F0F5F1; } .preview.grow { background:#F6EEEA; }
+  .editor-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; align-items:center; }
+  .save-hint { font-size:13px; color:var(--warn); font-weight:600; }
+
+  /* Reflection */
+  .reflect-card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:14px; }
+  .reflect-card h3 { margin:0 0 2px; font-size:16px; font-weight:800; color:var(--navy); }
+  .reflect-card p { margin:0 0 12px; font-size:13px; color:var(--muted); line-height:1.5; }
+  .reflect-field { margin-bottom:16px; }
+  .reflect-field:last-child { margin-bottom:0; }
+  .reflect-field label { display:block; font-size:12px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+
+  .summary { background:#fff; border:1px solid var(--line); border-radius:14px; padding:24px; margin-top:8px; }
+  .summary h2 { margin:0 0 4px; font-size:22px; color:var(--navy); font-weight:800; }
+  .summary .sub-h { font-size:13px; color:var(--muted); margin-bottom:20px; }
+  .you-block { background:#FBFDFF; border:1px solid var(--blue-soft); border-radius:12px; padding:16px 18px; margin-bottom:18px; }
+  .you-block .yb-h { font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); margin-bottom:4px; }
+  .you-block .yb-name { font-size:17px; font-weight:800; color:var(--navy); margin-bottom:10px; }
+  .you-block .yb-q { font-size:12px; font-weight:700; color:var(--ink); margin:10px 0 3px; }
+  .you-block .yb-a { font-size:14px; color:#3A4149; line-height:1.5; white-space:pre-wrap; }
+  .you-block .yb-a.empty { color:var(--muted); font-style:italic; }
+  .person-block { padding:16px 0; border-top:1px solid var(--line); }
+  .pb-name { font-size:17px; font-weight:800; color:var(--navy); }
+  .sum-comp { margin:6px 0; }
+  .sum-comp .cn { font-weight:700; color:var(--ink); font-size:14px; }
+  .sum-rating { display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; color:#fff; margin-left:6px; }
+  .sum-rating.adv{background:var(--adv);} .sum-rating.prof{background:var(--prof);} .sum-rating.wt{background:var(--wt);}
+  .sum-lf { font-size:13px; color:#4A4247; margin:2px 0 0 14px; line-height:1.45; }
+  .sum-frame { font-size:14px; line-height:1.5; padding:8px 12px; border-radius:8px; margin-top:6px; }
+  .sum-frame.glow{background:#F0F5F1;} .sum-frame.grow{background:#F6EEEA;}
+  .sum-tag { font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--blue); margin:8px 0 2px; }
+  .empty { color:var(--muted); font-style:italic; font-size:13px; }
+  .footnote { margin-top:18px; font-size:12px; color:var(--muted); text-align:center; line-height:1.5; }
+  .submit-status { font-size:13px; font-weight:600; }
+  .submit-status.ok { color:var(--save); }
+  .submit-status.err { color:var(--warn); }
+
+  /* Modal */
+  .overlay { position:fixed; inset:0; background:rgba(28,37,48,.45); display:flex; align-items:center; justify-content:center; padding:20px; z-index:40; }
+  .modal { background:#fff; border-radius:16px; padding:26px; max-width:420px; width:100%; box-shadow:0 20px 60px rgba(0,0,0,.25); }
+  .modal h3 { margin:0 0 8px; font-size:18px; color:var(--navy); font-weight:800; }
+  .modal p { margin:0 0 20px; font-size:14px; color:var(--muted); line-height:1.55; }
+  .modal-actions { display:flex; gap:10px; justify-content:flex-end; }
+
+  .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:var(--navy); color:#fff;
+    padding:10px 20px; border-radius:999px; font-size:14px; font-weight:600; opacity:0; pointer-events:none; transition:opacity .25s ease; z-index:50; }
+  .toast.show { opacity:1; }
+  .hidden { display:none; }
+  /* Values band */
+  .values-band { max-width:620px; margin:22px auto 0; }
+  .values-head { text-align:center; font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--navy); }
+  .values-head span { color:var(--blue); }
+  .values-intro { text-align:center; font-size:13px; color:var(--muted); line-height:1.5; margin:6px auto 16px; max-width:480px; }
+  .values-grid { display:grid; grid-template-columns:1fr; gap:8px; }
+  .value-card { background:#fff; border:1px solid var(--line); border-left:5px solid var(--vc);
+    border-radius:10px; padding:11px 14px; }
+  .value-name { font-size:13px; font-weight:800; color:var(--vcText, var(--vc)); letter-spacing:.02em; }
+  .value-line { font-size:13px; color:#3A4149; line-height:1.45; margin-top:2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head-row">
+    <div>
+      <div class="eyebrow">Newark Leadership Team · Feedback Giver's Desk</div>
+      <h1 id="title">Welcome</h1>
+    </div>
+    <div class="head-note" id="headnote">Let's start with your name.</div>
+  </div>
+  <div class="accent"></div>
+
+  <!-- WELCOME VIEW -->
+  <div id="welcomeView">
+    <div class="welcome">
+      <h2>Before you begin</h2>
+      <p>You'll observe your peers and give each one feedback tied to our rubric. At the end you'll capture what you received from your own peers and what you're taking into your practice. First — who are you?</p>
+      <label for="giverSelect">Your name</label>
+      <select id="giverSelect" onchange="onGiverSelect()"><option value="">Select your name…</option><option value="sean">Sean</option><option value="sha">Sha</option><option value="kara">Kara</option><option value="sarba">Sarba</option><option value="richard">Richard</option><option value="dana">Dana</option><option value="sharae">Sharae</option><option value="dennis">Dennis</option><option value="jill">Jill</option><option value="duke">Duke</option><option value="nikeya">Nikeya</option><option value="lisa">Lisa</option><option value="jenna">Jenna</option><option value="zanifa">Zanifa</option><option value="margs">Margs</option><option value="marya">Marya</option><option value="sabine">Sabine</option><option value="dom">Dom</option><option value="joanne">Joanne</option><option value="sam">Sam</option><option value="regina">Regina</option><option value="meg">Meg</option><option value="ashley">Ashley</option><option value="__other">Someone else (type my name)</option></select>
+      <div id="customWrap" class="hidden" style="margin-top:12px;">
+        <label for="giverName">Type your name</label>
+        <input id="giverName" placeholder="Your full name" onkeydown="if(event.key===&#39;Enter&#39;)startSession()">
+      </div>
+      <div class="err" id="nameErr"></div>
+      <button class="btn btn-primary" onclick="startSession()">Start observing</button>
+    </div>
+
+    <div class="values-band">
+      <div class="values-head">Why this work matters — <span>Be the Change</span></div>
+      <p class="values-intro">Giving each other honest, rubric-grounded feedback isn't separate from our values. It's how we live them.</p>
+      <div class="values-grid">
+        <div class="value-card" style="--vc:#C2D451; --vcText:#7A8A1E;">
+          <div class="value-name">Kid Focus</div>
+          <div class="value-line">Sharpening each other's facilitation is how the learning reaches our kids.</div>
+        </div>
+        <div class="value-card" style="--vc:#DC4E35;">
+          <div class="value-name">Radical Love</div>
+          <div class="value-line">We affirm each other's potential and say the thing that needs to be said, with care.</div>
+        </div>
+        <div class="value-card" style="--vc:#212856;">
+          <div class="value-name">Excellence</div>
+          <div class="value-line">We hold our own practice to the same high standard we hold our teaching.</div>
+        </div>
+        <div class="value-card" style="--vc:#73BFE5; --vcText:#2C7CA8;">
+          <div class="value-name">Team</div>
+          <div class="value-line">We give full and frank input, then rally behind each other. Together Everyone Achieves More.</div>
+        </div>
+        <div class="value-card" style="--vc:#ECA442;">
+          <div class="value-name">Fun</div>
+          <div class="value-line">Serious mission, joyful culture — we celebrate the wins we spot in each other.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROSTER VIEW -->
+  <div id="rosterView" class="hidden">
+    <div class="roster-bar">
+      <div class="roster-title">Your team</div>
+      <div class="who-chip">Signed in as <b id="whoChip">—</b></div>
+      <div class="progress"><b id="doneCount">0</b> of <span id="totalCount">10</span> observed</div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="roster-actions">
+      <button class="btn btn-primary" onclick="goReflect()">Finish &amp; reflect</button>
+    </div>
+  </div>
+
+  <!-- EDITOR VIEW -->
+  <div id="editorView" class="hidden"></div>
+
+  <!-- REFLECTION VIEW -->
+  <div id="reflectView" class="hidden">
+    <button class="back" onclick="goRoster()">← Back to team</button>
+    <div class="reflect-card">
+      <h3>Your own feedback</h3>
+      <p>When it was your turn to present, your peers gave you feedback. Capture what landed for you here.</p>
+      <div class="reflect-field">
+        <label>What are the biggest takeaways from the feedback you received?</label>
+        <textarea id="reflectReceived" placeholder="The glow / grow that stuck with me was…"></textarea>
+      </div>
+    </div>
+    <div class="reflect-card">
+      <h3>What you're taking away from observing your peers</h3>
+      <p>Watching the team is its own kind of PD. Name what you're carrying into your own facilitation.</p>
+      <div class="reflect-field">
+        <label>What did observing your peers teach you?</label>
+        <textarea id="reflectObserved" placeholder="Seeing how others facilitated, I noticed…"></textarea>
+      </div>
+      <div class="reflect-field">
+        <label>How will it enhance your own practice?</label>
+        <textarea id="reflectPractice" placeholder="In my next PD, I will…"></textarea>
+      </div>
+    </div>
+    <div class="editor-actions">
+      <button class="btn btn-primary" onclick="showSummary()">Generate full summary</button>
+      <button class="btn btn-ghost" onclick="goRoster()">Back to team</button>
+    </div>
+  </div>
+
+  <!-- SUMMARY VIEW -->
+  <div id="summaryView" class="hidden">
+    <button class="back" onclick="goReflect()">← Back to reflection</button>
+    <div id="summary" class="summary"></div>
+    <div class="editor-actions">
+      <button class="btn btn-primary" id="submitBtn" onclick="submitToSheet()">Submit feedback</button>
+      <button class="btn btn-ghost" onclick="copySummary()">Copy full summary</button>
+      <button class="btn btn-ghost" onclick="goReflect()">Back to reflection</button>
+      <span class="submit-status" id="submitStatus"></span>
+    </div>
+    <div class="footnote">One glow, one grow per person — both tied to a look-for. The tail after “because” / “so that” keeps it on the standard.</div>
+  </div>
+</div>
+
+<div id="modalMount"></div>
+<div id="toast" class="toast">Copied to clipboard</div>
+
+<script>
+// ============================================================
+// AUTO-COLLECT SETUP: paste your Google Apps Script Web App
+// URL below (see setup-google-sheet-collection.md for steps).
+// Leave as-is and "Submit feedback" will just warn instead of
+// sending anywhere.
+// ============================================================
+var SHEET_WEBAPP_URL = "https://script.google.com/a/macros/apps.teamschools.org/s/AKfycbwLUgjB93g71GwLcW0SOjBVx_pI6DBh6MQ-eiLLXaEBrE6p28Y3U1IHhgz_0KNR1Ttz/exec";
+
+var TEAM = [
+  { id:"sean",    name:"Sean" },
+  { id:"sha",     name:"Sha" },
+  { id:"kara",    name:"Kara" },
+  { id:"sarba",   name:"Sarba" },
+  { id:"richard", name:"Richard" },
+  { id:"dana",    name:"Dana" },
+  { id:"sharae",  name:"Sharae" },
+  { id:"dennis",  name:"Dennis" },
+  { id:"jill",    name:"Jill" },
+  { id:"duke",    name:"Duke" },
+  { id:"nikeya",  name:"Nikeya" },
+  { id:"lisa",    name:"Lisa" },
+  { id:"jenna",   name:"Jenna" },
+  { id:"zanifa",  name:"Zanifa" },
+  { id:"margs",   name:"Margs" },
+  { id:"marya",   name:"Marya" },
+  { id:"sabine",  name:"Sabine" },
+  { id:"dom",     name:"Dom" },
+  { id:"joanne",  name:"Joanne" },
+  { id:"sam",     name:"Sam" },
+  { id:"regina",  name:"Regina" },
+  { id:"meg",     name:"Meg" },
+  { id:"ashley",  name:"Ashley" },
+];
+
+var RATINGS = [ {key:"adv",label:"Advanced"}, {key:"prof",label:"Proficient"}, {key:"wt",label:"Working Toward"} ];
+// Rubric order: Planning, Pacing & Timing, Ratio & Group Facilitation, Self & Others
+var COMPETENCIES = [
+  { id:"planning", name:"Planning (visible slice)", tag:"Do the Work, See the Work", lookFors:[
+    "Objective was clear, achievable, rigorous, measurable — a true SMART aim",
+    "Every activity served the objective, nothing filler",
+    "Time balanced with intention across sharing, framing, application",
+  ]},
+  { id:"pacing", name:"Pacing & Timing", tag:"Clear Decisions, Clear Roles", lookFors:[
+    "Transitions were brisk and smooth — an illusion of speed, not rushing",
+    "Planned for both active and quiet engagement",
+    "Read the room and adjusted timing to its pulse",
+    "Started and ended the portion on time",
+  ]},
+  { id:"ratio", name:"Ratio & Group Facilitation", tag:"All Means All", lookFors:[
+    "Talk stayed under 35% — participants thought, spoke, and wrote more than the facilitator",
+    "Two or more strategies used to lift participant thinking and talking",
+    "Partner / group work was structured and accountable (clear task, roles, product)",
+    "Guided people to the conclusion, then framed to lock in common language",
+    "Multiple modalities made the content reachable for every adult",
+  ]},
+  { id:"self", name:"Self & Others", tag:"One Pride Built on Trust", lookFors:[
+    "Tone was warm-demanding — urgent and respectful at once",
+    "Present and actively listening: real eye contact, open non-verbals",
+    "Responded to questions with positive tone, clarity, and energy",
+    "Grounded the work in The Heartbeat and connected it to our kids",
+  ]},
+];
+
+var giver = { name:"", received:"", observed:"", practice:"" };
+var data = {};
+TEAM.forEach(function(p){ data[p.id] = { checks:{}, ratings:{}, glowMove:"", glowEffect:"", growMove:"", growOutcome:"", skipped:false, saved:false }; });
+var currentId = null;
+
+function initials(name){
+  var parts = name.replace(/[^A-Za-z \-']/g,"").split(/[ \-]/).filter(Boolean);
+  return ((parts[0] && parts[0][0]||"") + (parts[1] && parts[1][0]||"")).toUpperCase();
+}
+function esc(s){ return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+// ---------- Welcome ----------
+function populateGiverSelect(){
+  var sel = document.getElementById("giverSelect");
+  var opts = '<option value="">Select your name…</option>';
+  TEAM.forEach(function(p){ opts += '<option value="'+p.id+'">'+p.name+'</option>'; });
+  opts += '<option value="__other">Someone else (type my name)</option>';
+  sel.innerHTML = opts;
+}
+function onGiverSelect(){
+  var sel = document.getElementById("giverSelect").value;
+  var wrap = document.getElementById("customWrap");
+  document.getElementById("nameErr").textContent = "";
+  if (sel === "__other"){
+    wrap.classList.remove("hidden");
+    document.getElementById("giverName").focus();
+  } else {
+    wrap.classList.add("hidden");
+  }
+}
+function startSession(){
+  var sel = document.getElementById("giverSelect").value;
+  var v = "";
+  if (sel === "__other"){
+    v = document.getElementById("giverName").value.trim();
+    if (!v){ document.getElementById("nameErr").textContent = "Please type your name to continue."; return; }
+  } else if (sel){
+    var p = TEAM.find(function(x){ return x.id === sel; });
+    v = p ? p.name : "";
+  } else {
+    document.getElementById("nameErr").textContent = "Please choose your name to continue.";
+    return;
+  }
+  giver.name = v;
+  document.getElementById("whoChip").textContent = v;
+  // auto-mark the giver as "not observing" themselves if their name matches a roster member
+  TEAM.forEach(function(p){
+    if (p.name.toLowerCase() === v.toLowerCase()){ data[p.id].skipped = true; }
+  });
+  document.getElementById("welcomeView").classList.add("hidden");
+  goRoster();
+}
+
+// ---------- Roster ----------
+function renderRoster(){
+  var grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  TEAM.forEach(function(p){
+    var rec = data[p.id];
+    var isYou = giver.name && p.name.toLowerCase() === giver.name.toLowerCase();
+    var card = document.createElement("button");
+    card.className = "person" + (rec.saved ? " done" : "") + (rec.skipped ? " skip" : "") + (isYou ? " isyou" : "");
+    card.onclick = function(){ openEditor(p.id); };
+    var badge = "";
+    if (isYou) badge = '<span class="badge you">You</span>';
+    else if (rec.skipped) badge = '<span class="badge skipped">Not observing</span>';
+    else if (rec.saved) badge = '<span class="badge saved">Saved</span>';
+    card.innerHTML =
+      '<div class="avatar">'+initials(p.name)+'</div>'+
+      '<div class="p-body"><div class="p-name">'+p.name+'</div>'+badge+'</div>'+
+      '<div class="p-caret">›</div>';
+    grid.appendChild(card);
+  });
+  document.getElementById("doneCount").textContent = TEAM.filter(function(p){ return data[p.id].saved; }).length;
+  document.getElementById("totalCount").textContent = TEAM.length;
+}
+
+// ---------- Editor ----------
+function ratingsComplete(rec){
+  return COMPETENCIES.every(function(c){ return !!rec.ratings[c.id]; });
+}
+function missingRatings(rec){
+  return COMPETENCIES.filter(function(c){ return !rec.ratings[c.id]; }).map(function(c){ return c.name; });
+}
+
+function openEditor(id){
+  currentId = id;
+  var p = TEAM.find(function(x){ return x.id === id; });
+  var rec = data[id];
+  var el = document.getElementById("editorView");
+
+  el.innerHTML =
+    '<button class="back" onclick="attemptBack()">← Save & back to team</button>'+
+    '<div class="editor-head"><div class="avatar">'+initials(p.name)+'</div>'+
+      '<div><div class="en">'+p.name+'</div></div></div>'+
+    '<div class="skip-row"><label class="skip-toggle">'+
+      '<input type="checkbox" id="skipBox" '+(rec.skipped?"checked":"")+' onchange="toggleSkip()" />'+
+      "I'm not observing this person (skip)</label></div>"+
+    '<div id="editorBody"></div>';
+
+  var body = el.querySelector("#editorBody");
+
+  COMPETENCIES.forEach(function(comp){
+    var card = document.createElement("div");
+    card.className = "card";
+    card.id = "card-"+comp.id;
+    var head = document.createElement("div");
+    head.className = "comp-head";
+    head.innerHTML = '<div><div class="comp-name">'+comp.name+'</div><div class="comp-tag">'+comp.tag+'</div></div>';
+    var rt = document.createElement("div");
+    rt.className = "ratings";
+    RATINGS.forEach(function(r){
+      var b = document.createElement("button");
+      b.className = "pill" + (rec.ratings[comp.id]===r.key ? " on-"+r.key : "");
+      b.textContent = r.label;
+      b.onclick = function(){
+        rec.ratings[comp.id] = rec.ratings[comp.id]===r.key ? undefined : r.key;
+        Array.prototype.forEach.call(rt.children, function(c,i){ c.className = "pill" + (rec.ratings[comp.id]===RATINGS[i].key ? " on-"+RATINGS[i].key : ""); });
+        updateRatingNeed(comp.id);
+      };
+      rt.appendChild(b);
+    });
+    head.appendChild(rt);
+    card.appendChild(head);
+    var need = document.createElement("div");
+    need.className = "rating-need"; need.id = "need-"+comp.id;
+    card.appendChild(need);
+    comp.lookFors.forEach(function(lf,i){
+      var cid = comp.id+"-"+i;
+      var btn = document.createElement("button");
+      btn.className = "lf" + (rec.checks[cid] ? " on":"");
+      btn.innerHTML = '<span class="box">'+(rec.checks[cid]?"✓":"")+'</span><span class="lf-text">'+lf+'</span>';
+      btn.onclick = function(){
+        rec.checks[cid] = !rec.checks[cid];
+        btn.classList.toggle("on", rec.checks[cid]);
+        btn.querySelector(".box").textContent = rec.checks[cid] ? "✓":"";
+      };
+      card.appendChild(btn);
+    });
+    body.appendChild(card);
+  });
+
+  var builder = document.createElement("div");
+  builder.innerHTML =
+    '<div class="builder-head"><div class="t">Build your two sentences</div><div class="rule"></div></div>'+
+    '<div class="card frame glow"><div class="frame-label">Glow — it was effective when…</div>'+
+      '<div class="subs">'+
+        '<div class="sub"><div class="hint">you… (specific move)</div><input id="glowMove" placeholder="gave 90 sec of silent write" /></div>'+
+        '<div class="sub"><div class="hint">because it… (rubric effect)</div><input id="glowEffect" placeholder="pulled everyone into thinking" /></div>'+
+      '</div><div id="glowPreview" class="preview glow hidden"></div></div>'+
+    '<div class="card frame grow"><div class="frame-label">Grow — next time try…</div>'+
+      '<div class="subs">'+
+        '<div class="sub"><div class="hint">try… (specific move)</div><input id="growMove" placeholder="assigning roles before group work" /></div>'+
+        '<div class="sub"><div class="hint">so that… (rubric outcome)</div><input id="growOutcome" placeholder="the work is structured and accountable" /></div>'+
+      '</div><div id="growPreview" class="preview grow hidden"></div></div>'+
+    '<div class="editor-actions">'+
+      '<button class="btn btn-primary" onclick="attemptBack()">Save & back to team</button>'+
+      '<button class="btn btn-danger" onclick="confirmClear()">Clear this person</button>'+
+      '<span class="save-hint hidden" id="saveHint"></span>'+
+    '</div>';
+  body.appendChild(builder);
+
+  var g = function(x){ return document.getElementById(x); };
+  g("glowMove").value = rec.glowMove; g("glowEffect").value = rec.glowEffect;
+  g("growMove").value = rec.growMove; g("growOutcome").value = rec.growOutcome;
+
+  function wire(moveId, tailId, prevId, tmpl, mKey, tKey){
+    function upd(){
+      rec[mKey] = g(moveId).value; rec[tKey] = g(tailId).value;
+      var m = g(moveId).value.trim(), t = g(tailId).value.trim();
+      var pv = g(prevId);
+      if (!m && !t){ pv.classList.add("hidden"); return; }
+      pv.classList.remove("hidden"); pv.textContent = tmpl(m||"…", t||"…");
+    }
+    g(moveId).addEventListener("input", upd);
+    g(tailId).addEventListener("input", upd);
+    upd();
+  }
+  wire("glowMove","glowEffect","glowPreview",function(m,t){return "It was effective when you "+m+", because it "+t+".";},"glowMove","glowEffect");
+  wire("growMove","growOutcome","growPreview",function(m,t){return "Next time try "+m+", so that "+t+".";},"growMove","growOutcome");
+
+  COMPETENCIES.forEach(function(c){ updateRatingNeed(c.id); });
+  applySkipState(rec.skipped);
+  document.getElementById("rosterView").classList.add("hidden");
+  document.getElementById("summaryView").classList.add("hidden");
+  document.getElementById("reflectView").classList.add("hidden");
+  el.classList.remove("hidden");
+  document.getElementById("title").textContent = "Feedback";
+  document.getElementById("headnote").innerHTML = "Rate all four, mark what you saw,<br />write your two sentences, then save.";
+  window.scrollTo({top:0});
+}
+
+function updateRatingNeed(compId){
+  var rec = data[currentId];
+  var need = document.getElementById("need-"+compId);
+  if (!need) return;
+  if (rec.ratings[compId]){
+    need.textContent = "Rating set ✓";
+    need.className = "rating-need met";
+  } else {
+    need.textContent = "Choose a rating: Advanced, Proficient, or Working Toward.";
+    need.className = "rating-need";
+  }
+}
+
+function toggleSkip(){
+  data[currentId].skipped = document.getElementById("skipBox").checked;
+  applySkipState(data[currentId].skipped);
+}
+function applySkipState(skip){
+  var body = document.getElementById("editorBody");
+  if (!body) return;
+  // keep the action buttons usable; only dim the graded content
+  Array.prototype.forEach.call(body.querySelectorAll(".card"), function(c){
+    c.style.opacity = skip ? "0.4" : "1";
+    c.style.pointerEvents = skip ? "none" : "auto";
+  });
+}
+
+function hasContent(rec){
+  if (Object.values(rec.checks).some(Boolean)) return true;
+  if (Object.values(rec.ratings).some(Boolean)) return true;
+  if (rec.glowMove||rec.glowEffect||rec.growMove||rec.growOutcome) return true;
+  return false;
+}
+
+// Save with rating gate
+function attemptBack(){
+  var rec = data[currentId];
+  if (rec.skipped){ rec.saved = false; goRoster(); return; }
+
+  // if the person is untouched, allow leaving without nagging (nothing to save)
+  if (!hasContent(rec)){ rec.saved = false; goRoster(); return; }
+
+  if (!ratingsComplete(rec)){
+    var miss = missingRatings(rec);
+    // highlight missing cards
+    COMPETENCIES.forEach(function(c){
+      var card = document.getElementById("card-"+c.id);
+      if (card) card.classList.toggle("needs", !rec.ratings[c.id]);
+    });
+    var hint = document.getElementById("saveHint");
+    hint.textContent = "Set a rating for: " + miss.join(", ");
+    hint.classList.remove("hidden");
+    // scroll to first missing
+    var first = document.getElementById("card-"+COMPETENCIES.filter(function(c){return !rec.ratings[c.id];})[0].id);
+    if (first) first.scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  rec.saved = true;
+  goRoster();
+}
+
+function goRoster(){
+  document.getElementById("editorView").classList.add("hidden");
+  document.getElementById("summaryView").classList.add("hidden");
+  document.getElementById("reflectView").classList.add("hidden");
+  document.getElementById("welcomeView").classList.add("hidden");
+  document.getElementById("rosterView").classList.remove("hidden");
+  document.getElementById("title").textContent = "Who's presenting?";
+  document.getElementById("headnote").innerHTML = "Tap whoever is up. Rate all four,<br />fill their feedback, save.";
+  renderRoster();
+  window.scrollTo({top:0});
+}
+
+// ---------- Clear with confirmation ----------
+function confirmClear(){
+  var p = TEAM.find(function(x){ return x.id === currentId; });
+  var mount = document.getElementById("modalMount");
+  mount.innerHTML =
+    '<div class="overlay" onclick="if(event.target===this)closeModal()">'+
+      '<div class="modal">'+
+        '<h3>Clear feedback for '+esc(p.name)+'?</h3>'+
+        '<p>This erases every rating, look-for, and sentence you\'ve entered for this person. This can\'t be undone.</p>'+
+        '<div class="modal-actions">'+
+          '<button class="btn btn-soft" onclick="closeModal()">Keep it</button>'+
+          '<button class="btn btn-danger" onclick="doClear()">Yes, clear it</button>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+}
+function closeModal(){ document.getElementById("modalMount").innerHTML = ""; }
+function doClear(){
+  data[currentId] = { checks:{}, ratings:{}, glowMove:"", glowEffect:"", growMove:"", growOutcome:"", skipped:false, saved:false };
+  closeModal();
+  openEditor(currentId);
+}
+
+// ---------- Reflection ----------
+function goReflect(){
+  // persist reflection fields if present
+  captureReflect();
+  document.getElementById("rosterView").classList.add("hidden");
+  document.getElementById("editorView").classList.add("hidden");
+  document.getElementById("summaryView").classList.add("hidden");
+  document.getElementById("reflectView").classList.remove("hidden");
+  document.getElementById("reflectReceived").value = giver.received;
+  document.getElementById("reflectObserved").value = giver.observed;
+  document.getElementById("reflectPractice").value = giver.practice;
+  document.getElementById("title").textContent = "Reflect";
+  document.getElementById("headnote").innerHTML = "What are you taking away —<br />from your peers, and for your practice?";
+  window.scrollTo({top:0});
+}
+function captureReflect(){
+  var r = document.getElementById("reflectReceived");
+  if (r) giver.received = r.value;
+  var o = document.getElementById("reflectObserved");
+  if (o) giver.observed = o.value;
+  var pr = document.getElementById("reflectPractice");
+  if (pr) giver.practice = pr.value;
+}
+
+// ---------- Summary ----------
+var lastPlain = "";
+function glowText(rec){ return (rec.glowMove||rec.glowEffect) ? "It was effective when you "+(rec.glowMove||"…")+", because it "+(rec.glowEffect||"…")+"." : ""; }
+function growText(rec){ return (rec.growMove||rec.growOutcome) ? "Next time try "+(rec.growMove||"…")+", so that "+(rec.growOutcome||"…")+"." : ""; }
+function ratingLabel(k){ var r = RATINGS.find(function(x){return x.key===k;}); return r?r.label:""; }
+
+function showSummary(){
+  captureReflect();
+  var el = document.getElementById("summary");
+  var observed = TEAM.filter(function(p){ return data[p.id].saved && !data[p.id].skipped; });
+
+  var html = '<h2>Feedback Summary</h2><div class="sub-h">'+esc(giver.name)+" · "+observed.length+" of "+TEAM.length+" team members observed</div>";
+  var plain = "FEEDBACK SUMMARY\nGiver: "+giver.name+"\n"+observed.length+" of "+TEAM.length+" team members observed\n";
+
+  // About you block
+  var recBlock =
+    '<div class="you-block"><div class="yb-h">About You</div><div class="yb-name">'+esc(giver.name)+'</div>'+
+      '<div class="yb-q">Takeaways from the feedback I received</div>'+
+      '<div class="yb-a'+(giver.received?"":" empty")+'">'+(giver.received?esc(giver.received):"(not filled in)")+'</div>'+
+      '<div class="yb-q">What observing my peers taught me</div>'+
+      '<div class="yb-a'+(giver.observed?"":" empty")+'">'+(giver.observed?esc(giver.observed):"(not filled in)")+'</div>'+
+      '<div class="yb-q">How it will enhance my practice</div>'+
+      '<div class="yb-a'+(giver.practice?"":" empty")+'">'+(giver.practice?esc(giver.practice):"(not filled in)")+'</div>'+
+    '</div>';
+  html += recBlock;
+  plain += "\n"+Array(47).join("=")+"\nABOUT YOU — "+giver.name+"\n";
+  plain += "\nTakeaways from feedback I received:\n  "+(giver.received||"(not filled in)")+"\n";
+  plain += "\nWhat observing my peers taught me:\n  "+(giver.observed||"(not filled in)")+"\n";
+  plain += "\nHow it will enhance my practice:\n  "+(giver.practice||"(not filled in)")+"\n";
+
+  html += '<div class="sum-tag" style="margin-top:16px;font-size:12px;">Peers I observed</div>';
+
+  if (observed.length === 0){
+    html += '<div class="empty">No peer feedback saved yet.</div>';
+  } else {
+    observed.forEach(function(p){
+      var rec = data[p.id];
+      html += '<div class="person-block"><div class="pb-name">'+p.name+'</div>';
+      plain += "\n"+Array(47).join("=")+"\n"+p.name+"\n";
+      var cHtml = "";
+      COMPETENCIES.forEach(function(comp){
+        var rk = rec.ratings[comp.id];
+        var checked = comp.lookFors.filter(function(_,i){ return rec.checks[comp.id+"-"+i]; });
+        if (!rk && checked.length===0) return;
+        cHtml += '<div class="sum-comp"><span class="cn">'+comp.name+'</span>'+(rk?'<span class="sum-rating '+rk+'">'+ratingLabel(rk)+'</span>':"");
+        checked.forEach(function(lf){ cHtml += '<div class="sum-lf">• '+lf+'</div>'; });
+        cHtml += '</div>';
+        plain += "\n"+comp.name+(rk?" ["+ratingLabel(rk)+"]":"")+"\n";
+        checked.forEach(function(lf){ plain += "  - "+lf+"\n"; });
+      });
+      html += '<div class="sum-tag">What I saw</div>' + cHtml;
+      var gl = glowText(rec), gr = growText(rec);
+      if (gl){ html += '<div class="sum-tag">Glow</div><div class="sum-frame glow">'+gl+'</div>'; plain += "\nGLOW\n  "+gl+"\n"; }
+      if (gr){ html += '<div class="sum-tag">Grow</div><div class="sum-frame grow">'+gr+'</div>'; plain += "\nGROW\n  "+gr+"\n"; }
+      html += '</div>';
+    });
+  }
+  el.innerHTML = html;
+  lastPlain = plain;
+  document.getElementById("submitStatus").textContent = "";
+  document.getElementById("submitStatus").className = "submit-status";
+  document.getElementById("reflectView").classList.add("hidden");
+  document.getElementById("rosterView").classList.add("hidden");
+  document.getElementById("editorView").classList.add("hidden");
+  document.getElementById("summaryView").classList.remove("hidden");
+  document.getElementById("title").textContent = "Full summary";
+  document.getElementById("headnote").innerHTML = "Your reflection and everyone you<br />observed, in one place.";
+  window.scrollTo({top:0});
+}
+
+function copySummary(){
+  if (!lastPlain) showSummary();
+  navigator.clipboard.writeText(lastPlain).then(toast).catch(function(){
+    var ta=document.createElement("textarea"); ta.value=lastPlain; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); toast(); }catch(e){} document.body.removeChild(ta);
+  });
+}
+function toast(){ var t=document.getElementById("toast"); t.classList.add("show"); setTimeout(function(){ t.classList.remove("show"); },1600); }
+
+// ---------- Auto-collect: submit to Google Sheet ----------
+function buildPayload(){
+  captureReflect();
+  var observed = TEAM.filter(function(p){ return data[p.id].saved && !data[p.id].skipped; });
+  var entries = observed.map(function(p){
+    var rec = data[p.id];
+    var entry = { name: p.name, glow: glowText(rec), grow: growText(rec) };
+    COMPETENCIES.forEach(function(comp){
+      var checked = comp.lookFors.filter(function(_,i){ return rec.checks[comp.id+"-"+i]; });
+      entry[comp.id+"Rating"] = rec.ratings[comp.id] ? ratingLabel(rec.ratings[comp.id]) : "";
+      entry[comp.id+"LookFors"] = checked.join(" | ");
+    });
+    return entry;
+  });
+  return {
+    giver: giver.name,
+    received: giver.received || "",
+    observed: giver.observed || "",
+    practice: giver.practice || "",
+    entries: entries
+  };
+}
+
+function submitToSheet(){
+  var statusEl = document.getElementById("submitStatus");
+  var btn = document.getElementById("submitBtn");
+  if (!SHEET_WEBAPP_URL || SHEET_WEBAPP_URL.indexOf("PASTE_YOUR_WEB_APP_URL_HERE") !== -1){
+    statusEl.textContent = "Not connected yet — see setup-google-sheet-collection.md to turn this on.";
+    statusEl.className = "submit-status err";
+    return;
+  }
+  if (!lastPlain) showSummary();
+  var payload = buildPayload();
+  btn.disabled = true;
+  statusEl.textContent = "Submitting…";
+  statusEl.className = "submit-status";
+  // Apps Script web apps don't return CORS headers we can read from a browser,
+  // so we fire the request "no-cors" and treat a non-throwing send as success.
+  fetch(SHEET_WEBAPP_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  }).then(function(){
+    statusEl.textContent = "Submitted to the team sheet ✓";
+    statusEl.className = "submit-status ok";
+    btn.disabled = false;
+  }).catch(function(){
+    statusEl.textContent = "Couldn't reach the sheet — use Copy full summary instead and send it manually.";
+    statusEl.className = "submit-status err";
+    btn.disabled = false;
+  });
+}
+
+populateGiverSelect();
+</script>
+
+
+</body></html>
